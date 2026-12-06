@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# sigmaos-mako — mako notification daemon control for SigmaOS.
+# Wraps makoctl(1): count, dismiss, reload, mode, verbosity.
+# Complement to sigmaos-dunst (dunstctl) for mako-based stacks.
+# Inspired by makoctl(1), dunstctl, and GNOME notification settings.
+#
+# Commands:
+#   sigmaos-mako count              Queued notification count
+#   sigmaos-mako dismiss [ID|all]   Dismiss one or all
+#   sigmaos-mako reload             Reload mako config
+#   sigmaos-mako mode [MODE]        Show/set mode (default|print|passthrough|invalid)
+#   sigmaos-mako verbosity [LEVEL]  Show/set verbosity (plain|verbose|log)
+#   -h, --help                      Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 mako/makoctl missing.
+
+set -u
+PROG="sigmaos-mako"
+MAKOCTL="${SIGMAOS_MAKOCTL:-makoctl}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  count              Queued notifications
+  dismiss [ID|all]   Dismiss one or all
+  reload             Reload config
+  mode [MODE]        Show/set mode
+  verbosity [LEVEL]  Show/set verbosity
+  -h, --help         Show this help
+EOF
+}
+
+have_makoctl() {
+    command -v "$MAKOCTL" >/dev/null 2>&1 || {
+        echo "$PROG: makoctl not installed (sudo pacman -S mako)" >&2; return 2; }
+}
+
+cmd_count() { have_makoctl || return 2; "$MAKOCTL" count 2>/dev/null || echo 0; }
+
+cmd_dismiss() {
+    have_makoctl || return 2
+    local id="${1:-all}"
+    if [[ "$id" == "all" ]]; then
+        "$MAKOCTL" dismiss --all && echo "dismissed all"
+    else
+        "$MAKOCTL" dismiss "$id" && echo "dismissed $id"
+    fi
+}
+
+cmd_reload() { have_makoctl || return 2; "$MAKOCTL" reload && echo "reloaded"; }
+
+cmd_mode() {
+    have_makoctl || return 2
+    local m="${1:-}"
+    if [[ -n "$m" ]]; then "$MAKOCTL" mode "$m" && echo "mode: $m"; else "$MAKOCTL" mode; fi
+}
+
+cmd_verbosity() {
+    have_makoctl || return 2
+    local v="${1:-}"
+    if [[ -n "$v" ]]; then "$MAKOCTL" verbosity "$v" && echo "verbosity: $v"; else "$MAKOCTL" verbosity; fi
+}
+
+case "${1:-count}" in
+    count)      cmd_count ;;
+    dismiss)    shift; cmd_dismiss "$@" ;;
+    reload)     cmd_reload ;;
+    mode)       shift; cmd_mode "$@" ;;
+    verbosity)  shift; cmd_verbosity "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")         cmd_count ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
