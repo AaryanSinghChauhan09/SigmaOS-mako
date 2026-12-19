@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mako-maintenance
-description: Maintain SigmaOS-mako (sigmaos): Mako notification daemon control — makoctl wrapper.
+description: "Maintain SigmaOS-mako (sigmaos): Mako notification daemon control — makoctl wrapper."
 ---
 
 # SigmaOS-mako Maintenance & Parity Skill
