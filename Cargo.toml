@@ -3,7 +3,7 @@ name = "sigmaos-mako"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Mako notification daemon control â makoctl wrapper."
+description = "Mako notification daemon control — makoctl wrapper."
 [[bin]]
 name = "sigmaos-mako"
 path = "src/main.rs"
