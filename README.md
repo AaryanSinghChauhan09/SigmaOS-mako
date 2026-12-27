@@ -2,8 +2,8 @@
 
 - **Description:** Mako notification daemon control — makoctl wrapper.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-mako`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-mako`
 - **Tests:** `tests/` present
 - **Provides:** `desktop`
 
@@ -29,10 +29,6 @@ bash -n clean; --help verified
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-mako --help
 ```
 
@@ -44,7 +40,8 @@ bash -n clean; --help verified
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-mako
+./sigmaos-mako
 ```
 
 ## Agent notes
