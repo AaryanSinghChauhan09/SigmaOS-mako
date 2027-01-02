@@ -1,0 +1,1 @@
+**SigmaOS-mako** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-mako) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-mako/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
