@@ -1,6 +1,7 @@
 ## SigmaOS-mako
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-mako — Development Plan
 - [mako_Wiki](mako_Wiki.md) — SigmaOS-mako Component Wiki
 
 ## Fleet
